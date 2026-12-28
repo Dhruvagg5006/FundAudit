@@ -17,3 +17,9 @@ data/staging/
 mlruns/
 mlflow.db
 *.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
