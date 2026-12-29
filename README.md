@@ -13,6 +13,19 @@ Full documentation: [docs/README.md](docs/README.md) · [Architecture](docs/arch
 
 ---
 
+## Screenshots
+
+### 1. Explore Funds & Audit Overview
+![Explore Funds](docs/screenshots/explore_funds.png)
+
+### 2. Scheme Audit A–D Dossier & Top 10 Holdings
+![Fund Report Card](docs/screenshots/fund_dossier.png)
+
+### 3. AI Model Metrics & PSI/KS Drift Monitor
+![AI and Data Health](docs/screenshots/ai_drift.png)
+
+---
+
 ## Measured Pipeline & Audit Results
 
 * **Data Scale:** Ingested `1,999` raw files (`602.36 MB`) across `4` AMCs (`HDFC`, `Nippon India`, `PPFAS`, `Motilal Oswal`), loading **`1,196,393` rows** into PostgreSQL (`992,031` daily stock prices across `886` ISINs, `103,244` daily NAV rows, `59,912` monthly holdings across `576` scheme-months and `26` schemes).
@@ -22,6 +35,16 @@ Full documentation: [docs/README.md](docs/README.md) · [Architecture](docs/arch
 * **Audit C (Activeness vs. TER):** Active Share spanned `36.49%` (`Motilal Oswal Large Cap`, `0.982%` TER) to `96.70%` (`Motilal Oswal ELSS`, `0.957%` TER).
 * **Audit D (Out-of-Time Forward Risk ML):** Time-split LightGBM (`235` train / `61` val / `90` test) achieved **`2.798%` MAE** vs. **`5.27%` MAE** for a trailing 63-day volatility baseline (`~47%` lower error) and `2.626%` for constant label mean, with `SciPy` PSI/KS drift checks explaining regime shifts (`max_drawdown_1y_pct` PSI `5.85`).
 * **API Performance (Locust):** `0.00%` errors across `/api/v1/schemes`, `/api/v1/schemes/{id}/audit`, and `/api/v1/quality/status` (`21 ms` median, `89 ms` p95).
+
+---
+
+## Tech Stack
+
+* **Data & Quality:** Python 3.12, Pandas, PyArrow (Parquet), OpenPyXL, xlrd, Pandera
+* **Database & SQL:** PostgreSQL 16, SQLAlchemy 2, Alembic, SQL views (`sql/views/`)
+* **ML & Monitoring:** LightGBM, Optuna, SHAP, MLflow, SciPy (PSI / KS drift), structured health logging
+* **Backend & Frontend:** FastAPI (`/api/v1`), Pydantic, slowapi, React, TypeScript, Vite, Nginx
+* **Ops & Cloud:** Docker Compose, GitHub Actions CI, Apache Airflow DAG, Locust, Terraform (`EC2`, `S3`, `SSM`)
 
 ---
 
